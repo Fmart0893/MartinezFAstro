@@ -1,48 +1,100 @@
----
-import "../styles/global.css";
-
-import PageHeader from "../components/PageHeader.astro";
-
-
-import Features from "../components/Features.astro";
-
-
-import PageContent from "../components/PageContent.astro";
-
-
-import Semesters from "../components/Semesters.astro";
-
-
-import PageFooter from "../components/PageFooter.astro";
-import ShowCase from "../components/ShowCase.astro";
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
----
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}>
-	<link rel="icon" type="image/png" href={`${base}favicon.png`}>
-    <title>Orion</title>
-	</head>
-	<body>
-	<PageHeader/>  
-
-	<ShowCase/>
-
-
-	<Features/>
-
-
-	<PageContent/>
-
-
-	<Semesters/>
-
-
-	<PageFooter></PageFooter>
-
-</body>
-</html>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Fabian Martinez | Accounting Portfolio</title>
+<meta name="description" content="Sacramento State accounting student with experience in accounts payable, invoice processing and monthly reconciliations. Explore a sample reconciliation and my work history."/>
+<style is:global>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#122f31;font:17px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1130px,90%);margin:auto}
+header,nav,footer,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{padding:22px 0;border-bottom:1px solid #bfd0c9}
+a{color:inherit;text-underline-offset:5px}
+nav a,.brand,.links a{text-decoration:none;font-weight:600;font-size:15px}
+a:hover{text-decoration:underline}
+.brand{font: bold 26px Georgia;letter-spacing:-2px}
+.brand span,h1 em{color:#16705e}
+.hero,section{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:80px 0}
+.hero{align-items:center}
+small,time,label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#276555}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(64px,7.7vw,106px)/.96 Georgia;letter-spacing:-.055em;margin:22px 0}
+h2{font-size:clamp(40px,4vw,58px)}
+h3{font-size:20px;line-height:1.35}
+p{color:#445c59;margin-top:14px}
+.links{justify-content:flex-start;margin-top:30px;flex-wrap:wrap}
+.primary{background:#123d39;color:white;padding:13px 20px;border-radius:5px}
+article{background:#103835;color:white;border-radius:12px;padding:clamp(20px,3vw,40px);box-shadow:0 15px 30px #14393212;font-variant-numeric:tabular-nums}
+article small,article p{color:#bdd7cd}
+article h2{font-size:clamp(31px,3vw,43px);letter-spacing:-.035em;margin:14px 0 24px}
+article p{font-size:14px}
+.row{padding:10px 0;border-bottom:1px solid #ffffff30;gap:8px;font-size:15px}
+.row b{white-space:nowrap}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #80ada1;padding:9px 15px;border-radius:4px;margin-top:20px}
+button:hover{background:#24554b}
+output{display:block;font:24px Georgia;color:#b6eec8;margin:20px 0 6px}
+section,footer{border-top:1px solid #bfd0c9}
+section{grid-template-columns:32% 1fr;gap:5%}
+.entry+.entry{border-top:1px solid #d6dfd9;margin-top:28px;padding-top:28px}
+.entry h3{margin:5px 0}
+footer{padding:36px 0;flex-wrap:wrap}
+@media(max-width:850px){section,.hero{grid-template-columns:1fr;gap:28px;padding:44px 0}nav{gap:14px}nav a{font-size:13px}.row{font-size:14px}h1{font-size:72px}}
+@media print{nav,.links,button{display:none}article,article p,article small,output{color:black;background:white}section,.hero{padding:16px 0}body{font-size:12px}.entry,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#top" aria-label="Fabian Martinez home">FM<span>.</span></a>
+<nav><a href="#experience">Experience</a><a href="#education">Education</a><a href="https://github.com/Fmart0893">GitHub</a></nav></header>
+<main id="top">
+<div class="hero">
+<div><small>Accounting student · Sacramento, CA</small>
+<h1>Fabian<br/><em>Martinez</em></h1>
+<p>I study accounting at Sacramento State and plan to pursue CPA licensure. At Harris Ranch Farms, I processed invoices and reimbursements and helped reconcile accounts at month-end.</p>
+<p>I’m looking for an accounting internship or part-time role in the Sacramento area.</p>
+<div class="links"><a class="primary" href="#experience">View experience ↓</a></div>
+</div>
+<article aria-label="Illustrative accounting exercise">
+<small>Accounting example · Fictional data</small>
+<h2>Bank reconciliation</h2>
+<div class="row">Bank statement balance<b>$12,480.00</b></div>
+<div class="row">Deposit in transit<b>+ $950.00</b></div>
+<div class="row">Outstanding checks<b>− $615.00</b></div>
+<div class="row"><strong>Adjusted bank balance</strong><b>$12,815.00</b></div>
+<div class="row">Cash ledger balance<b>$12,840.00</b></div>
+<div class="row" id="fee" style="display:none">Bank service fee<b>− $25.00</b></div>
+<output id="result" aria-live="polite">$25.00 difference</output>
+<p id="note">The bank charged a fee that hasn’t been recorded in the ledger. How does the entry affect cash?</p>
+<button type="button" aria-pressed="false">Record $25 fee</button>
+</article>
+</div>
+<section id="experience"><div><small>01 / Background</small><h2>Experience</h2></div>
+<div>
+<div class="entry"><time>June – July 2026</time><h3>Accounting Assistant · Harris Ranch Farms</h3>
+<p>In Coalinga, I processed invoices, journal vouchers and employee reimbursements. I checked payment amounts for accuracy, maintained financial spreadsheets and tracked expenses in accounting software to support monthly reconciliations.</p></div>
+<div class="entry"><small>West Hills College – Coalinga</small><h3>Student Government Member</h3><p>I tracked student government finances, handled invoices and served on two campus committees while carrying a full course load.</p></div>
+<div class="entry"><time>August 2026 – Present</time><h3>Cook · AC Hotel Folsom</h3><p>I coordinate orders with the kitchen team during service. Previously, I worked at Harris Ranch in Coalinga from May 2025 through July 2026, preparing food for high-volume shifts.</p></div>
+</div></section>
+<section id="education"><div><small>02 / Qualifications</small><h2>Education<br/> &amp; skills</h2></div>
+<div>
+<div class="entry"><small>Expected 2028</small><h3>California State University, Sacramento</h3>Bachelor’s degree in Accounting</div>
+<div class="entry"><small>June 2026</small><h3>West Hills College – Coalinga</h3>Associate of Science in Accounting and Finance</div>
+<div class="entry"><h3>Tools &amp; languages</h3><p>I use Microsoft Excel and QuickBooks for accounting work. My programming background includes Python, C++, HTML and CSS. I speak English and Spanish.</p></div>
+</div></section>
+</main>
+<footer id="contact"><strong>Fabian Martinez · Sacramento, CA</strong><a href="https://github.com/Fmart0893">GitHub ↗</a></footer>
+<script is:inline>
+const toggle = document.querySelector('article button');
+toggle.addEventListener('click', () => {
+  const posted = toggle.getAttribute('aria-pressed') !== 'true';
+  toggle.setAttribute('aria-pressed', String(posted));
+  toggle.textContent = posted ? 'Reset example' : 'Record $25 fee';
+  document.getElementById('fee').style.display = posted ? 'flex' : 'none';
+  document.getElementById('result').textContent = posted ? '$12,815.00 · Balanced' : '$25.00 difference';
+  document.getElementById('note').textContent = posted ?
+    'Debit bank fees expense $25 and credit cash $25. Both balances now agree. The deposit and checks are timing differences already recorded in the ledger.' :
+    'The bank charged a fee that hasn’t been recorded in the ledger. How does the entry affect cash?';
+});
+</script>
+</body></html>
