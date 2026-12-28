@@ -1,3 +1,6 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,13 +13,53 @@
 body{margin:0;background:#faf9f4;color:#122f31;font:17px/1.6 system-ui,sans-serif}
 header,main,footer{width:min(1130px,90%);margin:auto}
 header,nav,footer,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:22px}
-header{padding:22px 0;border-bottom:1px solid #bfd0c9}
+header{padding:20px 0 0}
 a{color:inherit;text-underline-offset:5px}
 nav a,.brand,.links a{text-decoration:none;font-weight:600;font-size:15px}
 a:hover{text-decoration:underline}
 .brand{font: bold 26px Georgia;letter-spacing:-2px}
-.brand span,h1 em{color:#16705e}
-.hero,section{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:80px 0}
+.brand span{color:#16705e}
+.winter{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:14px;
+  display:grid;place-items:center;text-align:center;margin-top:26px;
+  aspect-ratio:2;background:#283939;color:#fffaf1
+}
+.winter img,.winter canvas,.winter::before{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center bottom;image-rendering:pixelated;z-index:-2
+}
+.winter::before{
+  content:"";z-index:-1;
+  background:linear-gradient(180deg,transparent 2%,rgba(22,19,35,.17) 18%,rgba(16,20,31,.67) 40%,rgba(16,20,31,.57) 57%,transparent 82%)
+}
+.winter .identity{padding:0 12px 2%;text-shadow:0 2px 14px #100e1db3}
+.winter small{display:block;color:#fff6e5;letter-spacing:1.8px}
+.winter h1{margin:14px 0 0;font-size:clamp(60px,8.7vw,110px)}
+.winter em{color:#ffdbb3}
+.motion{
+  position:absolute;top:14px;right:14px;display:grid;place-items:center;
+  margin:0;width:44px;height:44px;padding:0;border:1px solid #fff9;
+  background:#172528cb;border-radius:50%;color:white
+}
+.motion[hidden],.winter [hidden]{display:none}
+.motion:hover{background:#102c2e}
+.motion:focus-visible{outline:3px solid white;outline-offset:3px}
+.motion::before{content:"";width:5px;height:14px;border-inline:3px solid}
+.motion[data-paused]::before{width:0;height:0;margin-left:3px;border:8px solid transparent;border-left:12px solid currentColor;border-right:0}
+@media(prefers-reduced-motion:reduce){.winter img:not(.playing){visibility:hidden}}
+@media(max-width:850px){
+  .winter{aspect-ratio:1.62;margin-top:18px}
+  .winter small{font-size:11px;letter-spacing:1px}
+}
+@media(max-width:625px){
+  .winter{aspect-ratio:1.08}
+  .winter h1{font-size:clamp(44px,15vw,84px);margin-top:10px}
+  .winter em{display:block}
+  .winter .identity{padding-top:6%}
+  .winter small{font-size:clamp(10px,2.7vw,12px);letter-spacing:.5px}
+  .motion{top:8px;right:8px}
+}
+.hero,section{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:64px 0}
 .hero{align-items:center}
 small,time,label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#276555}
 h1,h2,h3,p{margin:0}
@@ -42,15 +85,30 @@ section{grid-template-columns:32% 1fr;gap:5%}
 footer{padding:36px 0;flex-wrap:wrap}
 @media(max-width:850px){section,.hero{grid-template-columns:1fr;gap:28px;padding:44px 0}nav{gap:14px}nav a{font-size:13px}.row{font-size:14px}h1{font-size:72px}}
 @media print{nav,.links,button{display:none}article,article p,article small,output{color:black;background:white}section,.hero{padding:16px 0}body{font-size:12px}.entry,article{break-inside:avoid}}
+@media print{
+  .winter{aspect-ratio:auto;display:block;color:#122f31;text-align:left;margin-top:24px}
+  .winter img,.winter canvas,.winter::before,.winter .motion{display:none}
+  .winter .identity{padding:0;text-shadow:none}
+  .winter em,.winter small{color:inherit}
+  .winter h1{font-size:54px}
+}
 </style>
 </head>
 <body>
 <header><a class="brand" href="#top" aria-label="Fabian Martinez home">FM<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#education">Education</a><a href="https://github.com/Fmart0893">GitHub</a></nav></header>
 <main id="top">
+<div class="winter">
+  <img src={`${base}images/backgroundone.gif`} width="1400" height="832" alt="" fetchpriority="high" />
+  <canvas width="1400" height="832" aria-hidden="true" hidden></canvas>
+  <div class="identity">
+    <small>Accounting student · Sacramento, CA</small>
+    <h1>Fabian <em>Martinez</em></h1>
+  </div>
+  <button class="motion" type="button" aria-label="Pause background animation" hidden></button>
+</div>
 <div class="hero">
-<div><small>Accounting student · Sacramento, CA</small>
-<h1>Fabian<br/><em>Martinez</em></h1>
+<div><small>Accounting portfolio</small>
 <p>I study accounting at Sacramento State and plan to pursue CPA licensure. My coursework and student government experience have drawn me to accounts payable and financial recordkeeping.</p>
 <p>I’m looking for an accounting internship or part-time role in the Sacramento area.</p>
 <div class="links"><a class="primary" href="#experience">View experience ↓</a></div>
@@ -84,6 +142,32 @@ footer{padding:36px 0;flex-wrap:wrap}
 </main>
 <footer id="contact"><strong>Fabian Martinez · Sacramento, CA</strong><a href="https://github.com/Fmart0893">GitHub ↗</a></footer>
 <script is:inline>
+const scene = document.querySelector('.winter img');
+const frame = document.querySelector('.winter canvas');
+const motion = document.querySelector('.motion');
+const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+function setupBackground() {
+  const context = frame.getContext('2d');
+  if (!context || !scene.naturalWidth) return;
+  // Canvas keeps a still of the GIF without downloading a second asset.
+  context.drawImage(scene, 0, 0, frame.width, frame.height);
+  function setPaused(paused) {
+    scene.classList.toggle('playing', !paused);
+    scene.hidden = paused;
+    frame.hidden = !paused;
+    motion.toggleAttribute('data-paused', paused);
+    const label = paused ? 'Play background animation' : 'Pause background animation';
+    motion.setAttribute('aria-label', label);
+    motion.title = label;
+  }
+  setPaused(preference.matches);
+  motion.hidden = false;
+  motion.addEventListener('click', () => setPaused(!scene.hidden));
+  preference.addEventListener('change', event => setPaused(event.matches));
+}
+if (scene.complete) setupBackground();
+else scene.addEventListener('load', setupBackground, { once: true });
+
 const toggle = document.querySelector('article button');
 toggle.addEventListener('click', () => {
   const posted = toggle.getAttribute('aria-pressed') !== 'true';
