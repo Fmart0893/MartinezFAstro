@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paste numbers that won't add up and find the line that's probably wrong.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Off by Nine | Fabian Martinez</title>
+</head>
+<body>
+    <!-- Begin Header -->
+    <header id="pageheader">
+        <img src="../images/owl-small.png" alt="Owl logo">
+        <a href="../#projects">Back to projects</a>
+    </header>
+    <!-- End Header -->
+
+    <!-- Begin Menu -->
+    <nav>
+        <ul id="menu">
+            <li><a href="index.html" aria-current="page">List</a></li>
+            <li><a href="trialbalance.html">Trial balance</a></li>
+            <li><a href="matchpayment.html">Payment</a></li>
+            <li><a href="practice.html">Practice</a></li>
+        </ul>
+    </nav>
+    <!-- End Menu -->
+
+    <main class="container">
+        <h1>Off by Nine</h1>
+        <p>Your total won't match? This finds the line that's probably wrong. Here's an example. Press Clear to try your own numbers.</p>
+
+        <div id="calculator">
+            <!-- Begin Numbers -->
+            <section id="numbers">
+                <label for="numberbox">Your numbers, one on each line. Leave out the total.</label>
+                <textarea id="numberbox" rows="8">Rent 1,850.00
+Electric 212.40
+Internet 89.99
+Supplies 832.50
+Insurance 325.00
+Postage 48.60
+Repairs 176.25
+Software 64.00</textarea>
+
+                <label for="totalbox">The right total</label>
+                <input type="text" id="totalbox" inputmode="decimal" autocomplete="off" value="3,148.74">
+
+                <div class="buttons">
+                    <button type="button" id="check">Find the mistake</button>
+                    <button type="button" id="clear">Clear</button>
+                </div>
+            </section>
+            <!-- End Numbers -->
+
+            <!-- Begin Results -->
+            <section id="results">
+                <p id="answer" aria-live="polite"></p>
+                <table id="tape" aria-label="Your numbers"></table>
+            </section>
+            <!-- End Results -->
+        </div>
+
+        <!-- Begin Why -->
+        <section id="why">
+            <h2>Why nine?</h2>
+            <p>Programmers have off-by-one mistakes. Accountants have off by nine. If you swap two digits, your total is always off by a multiple of nine. 54 minus 45 is 9, and 540 minus 450 is 90. You can <a href="practice.html">practice spotting it yourself</a>.</p>
+            <p>This page also checks for a decimal point in the wrong spot, a number with the wrong sign and a line added twice.</p>
+            <p>These are only clues, so check the receipt before you change a number. Nothing you type leaves this page.</p>
+        </section>
+        <!-- End Why -->
+    </main>
+
+    <script src="functions.js"></script>
+    <script>
+        // Create JavaScript variables
+        const numberBox = window.document.querySelector('#numberbox');
+        const totalBox = window.document.querySelector('#totalbox');
+        const btnCheck = window.document.querySelector('#check');
+        const btnClear = window.document.querySelector('#clear');
+
+        // Add event listeners to the buttons
+        btnCheck.addEventListener('click', function()
+        {
+            checkNumbers();
+            results.scrollIntoView({block: 'nearest'});
+        });
+        btnClear.addEventListener('click', function()
+        {
+            numberBox.value = '';
+            totalBox.value = '';
+            clearTape();
+            numberBox.focus();
+        });
+
+        // Call the function to check the example
+        checkNumbers();
+
+        // Create function to check the numbers
+        function checkNumbers()
+        {
+            clearTape();
+            let lines = readLines(numberBox);
+            let rightTotal = toCents(totalBox.value);
+
+            if (lines.length == 0 || totalBox.value.trim() == '' || isNaN(rightTotal))
+            {
+                answer.textContent = 'Type your numbers and the right total first.';
+                return;
+            }
+
+            let total = addLines(lines);
+            let offBy = total - rightTotal;
+            let suspects = checkLines(lines, offBy, 'line ');
+
+            // Print the totals
+            printLine('Total', total).className = 'total';
+            printLine('Right total', rightTotal);
+            printLine('Off by', Math.abs(offBy));
+            printSkipped();
+            writeAnswer(offBy, suspects);
+        }
+    </script>
+</body>
+</html>

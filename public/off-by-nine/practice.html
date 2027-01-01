@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practice spotting swapped digits with the divide by nine trick.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Practice | Off by Nine</title>
+</head>
+<body>
+    <!-- Begin Header -->
+    <header id="pageheader">
+        <img src="../images/owl-small.png" alt="Owl logo">
+        <a href="../#projects">Back to projects</a>
+    </header>
+    <!-- End Header -->
+
+    <!-- Begin Menu -->
+    <nav>
+        <ul id="menu">
+            <li><a href="index.html">List</a></li>
+            <li><a href="trialbalance.html">Trial balance</a></li>
+            <li><a href="matchpayment.html">Payment</a></li>
+            <li><a href="practice.html" aria-current="page">Practice</a></li>
+        </ul>
+    </nav>
+    <!-- End Menu -->
+
+    <main class="container">
+        <h1>Practice</h1>
+        <p>One number on this tape has two digits swapped. Pick the line you think is wrong.</p>
+
+        <div id="calculator">
+            <!-- Begin Results -->
+            <section id="results">
+                <p id="answer" aria-live="polite"></p>
+                <table id="tape" aria-label="Numbers with one mistake"></table>
+                <div class="buttons">
+                    <button type="button" id="newtape">New tape</button>
+                    <button type="button" id="hint">Give me a hint</button>
+                </div>
+            </section>
+            <!-- End Results -->
+
+            <!-- Begin Why -->
+            <section id="why">
+                <h2>How to spot it</h2>
+                <ol>
+                    <li>Divide the difference by nine. If it comes out even, two digits are probably swapped.</li>
+                    <li>The first digit of your answer tells you how far apart the two digits are.</li>
+                    <li>Look for two digits side by side that are that far apart.</li>
+                </ol>
+                <p>Say you're off by $450.00. Divided by nine, that's $50.00, so the digits are 5 apart. If one line says $832.50, the 8 and the 3 are 5 apart. Swap them and you get $382.50.</p>
+            </section>
+            <!-- End Why -->
+        </div>
+    </main>
+
+    <script src="functions.js"></script>
+    <script>
+        // Create JavaScript variables
+        let names = ['Rent', 'Electric', 'Internet', 'Supplies', 'Insurance', 'Postage'];
+        let lines = [];
+        let wrongLine = 0; // The line with the mistake
+        let rightAmount = 0; // What that line should say
+        let offBy = 0;
+        let streak = 0;
+        let solved = false;
+
+        const btnNew = window.document.querySelector('#newtape');
+        const btnHint = window.document.querySelector('#hint');
+
+        // Add event listeners to the buttons
+        btnNew.addEventListener('click', newTape);
+        btnHint.addEventListener('click', giveHint);
+
+        // Call the function to make the first tape
+        newTape();
+
+        // Create function to make a new tape
+        function newTape()
+        {
+            // Keep trying until the wrong line is the only one that fits
+            makeMistake();
+            while (onlyOneFits() == false)
+            {
+                makeMistake();
+            }
+
+            clearTape();
+            solved = false;
+            answer.textContent = 'Off by ' + toMoney(Math.abs(offBy)) + '. Which line is wrong?';
+
+            // Print the lines. Each amount is a button
+            lines.forEach(function(line, index)
+            {
+                let row = printLine(line.name, line.amount);
+                row.className = 'pick';
+                row.cells[1].innerHTML = '<button type="button">' + toMoney(line.amount) + '</button>';
+                row.addEventListener('click', function()
+                {
+                    checkGuess(index);
+                });
+            });
+
+            // Print the totals
+            printLine('Total', addLines(lines)).className = 'total';
+            printLine('Right total', addLines(lines) - offBy);
+            printLine('Off by', Math.abs(offBy));
+        }
+
+        // Create function to make random numbers from $100.00 to $999.99 and swap two digits in one
+        function makeMistake()
+        {
+            lines = names.map(function(name)
+            {
+                return {name: name, amount: randomNumber(10000, 99999)};
+            });
+
+            wrongLine = randomNumber(0, lines.length - 1);
+            rightAmount = lines[wrongLine].amount;
+            lines[wrongLine].amount = swapDigits(rightAmount, randomNumber(0, 1));
+            offBy = lines[wrongLine].amount - rightAmount;
+        }
+
+        // Create function to see if the wrong line is the only one that fits
+        function onlyOneFits()
+        {
+            let suspects = [];
+
+            lines.forEach(function(line, index)
+            {
+                if (findMistake(line.amount, line.amount - offBy) != '')
+                {
+                    suspects.push(index);
+                }
+            });
+
+            return suspects.length == 1 && suspects[0] == wrongLine;
+        }
+
+        // Create function to check the line you picked
+        function checkGuess(index)
+        {
+            if (solved == true)
+            {
+                return;
+            }
+
+            if (index == wrongLine)
+            {
+                solved = true;
+                streak = streak + 1;
+                tape.rows[index].className = 'pick circled';
+                answer.textContent = 'Yes! It should be ' + toMoney(rightAmount) + '. Your streak is ' + streak + '.';
+            }
+            else
+            {
+                streak = 0;
+                answer.textContent = 'Not that one. Try another line or take a hint.';
+            }
+        }
+
+        // Create function to give a hint
+        function giveHint()
+        {
+            let divided = Math.abs(offBy) / 9;
+            let apart = String(divided)[0];
+            answer.textContent = toMoney(Math.abs(offBy)) + ' divided by nine is ' + toMoney(divided) + '. Look for two digits side by side that are ' + apart + ' apart.';
+        }
+
+        // Create function to pick a random number
+        function randomNumber(low, high)
+        {
+            return low + Math.floor(Math.random() * (high - low + 1));
+        }
+    </script>
+</body>
+</html>

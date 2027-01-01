@@ -2,11 +2,10 @@
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 	<!-- Begin Showcase -->
-	<section id="showcase" style={`--showcase-background: url(${base}images/backgroundone.gif)`}>
+	<section id="showcase" style={`--showcase-background: url(${base}images/backgroundone.gif); --showcase-still: url(${base}images/backgroundone-still.png)`}>
 		<div id="showcasetext">
 			<h1>Fabian Martinez</h1>
-			<h2>Portfolio</h2>
-			<blockquote>Fries at the bottom of the bag are always the best</blockquote> - Me
+			<h2>Accounting Portfolio</h2>
 		</div>
 
 		<div id="showcaseimage">
@@ -14,7 +13,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 			<img src={`${base}images/technologiessmall.png`} alt="Technologies" id="logossmall">
 		</div>
 
-			<p id="showcaseintro"> This is a showcasde of my web design/development work.</p>
+		<ul id="tools" aria-label="Accounting and programming tools">
+			<li>Excel</li>
+			<li>QuickBooks</li>
+			<li>Python</li>
+			<li>C++</li>
+		</ul>
+
+		<button id="scene" type="button" aria-label="Pause background animation" hidden></button>
 		</section>
 		<!-- End Showcase -->
 		<style>
@@ -28,6 +34,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         padding: 3rem;
         background-repeat: no-repeat;
         background-size: cover;
+        position: relative;
+        padding-bottom: 20rem;
         /* min-width: 100%; */
     }
 
@@ -45,10 +53,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         margin-bottom: 2rem;/* 20px */
         text-shadow:0 0 1rem black;
     }
-    #showcase blockquote
+    #showcase h2
     {
-        font-size: 2.4rem;
-        margin-bottom: 2rem;
+        text-shadow: 0 0 .8rem black, 0 0 .3rem rgb(0, 0, 0, .6);
     }
     #showcaseimage
     {
@@ -60,25 +67,90 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         border-radius: 1rem;
         margin: auto; /*Needed?*/
     }
-    #showcaseintro
+    /* Tools without a logo in the picture above */
+    #tools
     {
-        color: rgb(0, 0, 0);
-        text-align: center;
-        font-size: 3rem;
-        opacity: 0%;
-        height: 15rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 3rem;
+        width: fit-content;
+        margin: 1.2rem auto 0 auto;
+        padding: .4rem 2.4rem;
+        border-radius: 1rem;
+        background-color: #85ccaa;
+        color: #082712;
+        font-size: 2rem;
+        font-weight: bold;
+        list-style-type: none;
     }
-    blockquote::before
+    @media only screen and (max-width: 520px)
     {
-        font-size: 20px;
-        background-color: none;
-        content: "“";
+        #tools
+        {
+            gap: 0 2rem;
+            max-width: 30rem;
+            font-size: 1.8rem;
+        }
     }
-    blockquote::after
+    /* Keep the deer in view on phones */
+    @media only screen and (max-width: 600px)
     {
-        font-size: 20px;
-        background-color:none;
-        content: "”";
+        #showcase
+        {
+            background-position: 20% bottom;
+        }
+    }
+    /* Pause and play the winter scene */
+    #scene
+    {
+        position: absolute;
+        right: 2rem;
+        bottom: 2rem;
+        width: 4.8rem;
+        height: 4.8rem;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: rgb(8, 39, 18, .85);
+        cursor: pointer;
+    }
+    #scene[hidden]
+    {
+        display: none;
+    }
+    #scene::before
+    {
+        content: "";
+        display: block;
+        width: 1.2rem;
+        height: 1.6rem;
+        margin: auto;
+        border: solid #fff;
+        border-width: 0 .4rem;
+    }
+    .still #scene::before
+    {
+        width: 0;
+        height: 0;
+        border-color: transparent transparent transparent #fff;
+        border-width: .9rem 0 .9rem 1.5rem;
+        transform: translateX(.2rem);
+    }
+    #scene:focus-visible
+    {
+        outline: 3px solid #f0ad4a;
+        outline-offset: 3px;
+    }
+    #showcase.still
+    {
+        background-image: var(--showcase-still);
+    }
+    @media (prefers-reduced-motion: reduce)
+    {
+        #showcase:not(.playing)
+        {
+            background-image: var(--showcase-still);
+        }
     }
     /* Hide Big Logos/Technologies for mobile */
     #logosbig
@@ -88,6 +160,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     #logossmall
     {
         width: 30rem;
+        max-width: 100%;
     }
     /* End of showcase section styles */
     @media only screen and (min-width: 1024px)
@@ -104,3 +177,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     }
 
 				</style>
+
+<script>
+	const showcase = document.querySelector<HTMLElement>('#showcase');
+	const scene = document.querySelector<HTMLButtonElement>('#scene');
+	if (showcase && scene) {
+		const setStill = (still: boolean) => {
+			showcase.classList.toggle('still', still);
+			showcase.classList.toggle('playing', !still);
+			scene.setAttribute('aria-label', still ? 'Play background animation' : 'Pause background animation');
+		};
+		setStill(matchMedia('(prefers-reduced-motion: reduce)').matches);
+		scene.hidden = false;
+		scene.addEventListener('click', () => setStill(!showcase.classList.contains('still')));
+	}
+</script>

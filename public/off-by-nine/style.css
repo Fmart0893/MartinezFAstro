@@ -1,0 +1,245 @@
+/* Off by Nine. Every page uses these styles */
+
+/* Use rems instead of pixels. 1rem = 10px */
+html
+{
+    font-size: 62.5%;
+}
+/* Browser reset */
+*, *::before, *::after
+{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* General CSS */
+body
+{
+    background-color: #273e3d;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+h1, h2
+{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.2;
+}
+h1
+{
+    font-size: 4rem;
+}
+p
+{
+    margin: 1rem 0;
+}
+.container
+{
+    max-width: 100rem;
+    margin: auto;
+    padding: 2rem;
+}
+
+/* Header */
+#pageheader
+{
+    background-color: #082712;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+#pageheader img
+{
+    display: block;
+    height: 6rem;
+    border: 3px solid #1f150d;
+    border-radius: 50%;
+}
+#pageheader a
+{
+    color: white;
+    padding: 1rem 0;
+}
+
+/* Menu. The current page is the same color as the page, so they connect */
+#menu
+{
+    background-color: #2d6858;
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    text-align: center;
+}
+#menu li
+{
+    display: flex;
+}
+#menu a
+{
+    align-self: center;
+    color: white;
+    padding: 1.2rem 1rem;
+    text-decoration: none;
+}
+#menu a:hover
+{
+    text-decoration: underline;
+}
+#menu a[aria-current]
+{
+    background-color: #273e3d;
+}
+
+/* Numbers */
+#numbers label
+{
+    display: block;
+    margin-top: 1.5rem;
+}
+#numbers textarea, #numbers input
+{
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+.buttons button
+{
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 1rem;
+    color: black;
+    cursor: pointer;
+    font-size: 1.6rem;
+    height: 4.8rem;
+    margin: 1.5rem .5rem 0 0;
+    padding: 0 2rem;
+}
+.buttons button:first-child
+{
+    background-color: #f0ad4a;
+    font-weight: bold;
+}
+
+/* Results */
+#results
+{
+    margin-top: 2rem;
+}
+#answer
+{
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* Paper tape */
+#tape
+{
+    background-color: #fffdf5;
+    border-bottom: 1rem dashed #273e3d; /* Torn edge */
+    border-spacing: 0;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.4;
+    padding: 1rem;
+    width: 100%;
+}
+#tape:empty
+{
+    display: none;
+}
+#tape td
+{
+    padding: .5rem 1rem;
+}
+#tape td:first-child
+{
+    overflow-wrap: anywhere;
+    width: 100%;
+}
+#tape td:last-child
+{
+    text-align: right;
+    white-space: nowrap;
+}
+#tape .circled td:last-child
+{
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #c62828; /* Red circle */
+}
+#tape td.note
+{
+    color: #c62828;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    padding-top: 1rem;
+    white-space: normal;
+}
+#tape td.title
+{
+    font-weight: bold;
+    text-align: left;
+}
+#tape .total td
+{
+    border-top: 2px solid black;
+}
+
+/* Lines to pick on the practice page */
+#tape .pick
+{
+    cursor: pointer;
+}
+#tape .pick:hover
+{
+    background-color: #f6e0b8;
+}
+#tape .pick button
+{
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    font: inherit;
+    height: 3.4rem;
+}
+
+#why
+{
+    margin-top: 4rem;
+}
+#why a
+{
+    color: white;
+}
+#why ol
+{
+    margin: 1rem 0;
+    padding-left: 2.5rem;
+}
+
+/* Computers */
+@media only screen and (min-width: 768px)
+{
+    #menu a
+    {
+        padding: 1.2rem 2.5rem;
+    }
+    #calculator
+    {
+        display: flex;
+        gap: 5rem;
+    }
+    #calculator section
+    {
+        flex: 1;
+    }
+}

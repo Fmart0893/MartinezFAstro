@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing app | Fabian Martinez</title>
+    <style>
+        *
+        {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body
+        {
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #canvas
+        {
+            display: block;
+            border: 1px solid black;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 60px);
+            /* Lets a finger draw instead of scrolling the page */
+            touch-action: none;
+            cursor: crosshair;
+        }
+        #menu
+        {
+            background-color: silver;
+            border: 2px solid black;
+            height: 60px;
+            position: fixed;
+            width: 100%;
+            padding: 0 .8rem;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        #colorpicker
+        {
+            flex: none;
+            width: 48px;
+            height: 40px;
+        }
+        #rangepicker
+        {
+            flex: 1;
+            min-width: 60px;
+            max-width: 260px;
+            height: 40px;
+        }
+        #menu button
+        {
+            flex: none;
+            height: 44px;
+            padding: 0 .9rem;
+            border: 2px solid black;
+            background-color: white;
+            color: black;
+            font: inherit;
+            cursor: pointer;
+        }
+        #menu button[aria-pressed="true"]
+        {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas" aria-label="Drawing area"></canvas>
+
+    <section id="menu">
+        <input type="color" id="colorpicker" value="#FF0000" aria-label="Brush color">
+        <input type="range" id="rangepicker" min="5" max="100" value="15" aria-label="Brush size">
+        <button id="eraser" type="button" aria-pressed="false">Eraser</button>
+        <button id="clear" type="button">Clear</button>
+    </section>
+
+    <script>
+        // Create JavaScript variables
+        let canvasColor = 'grey';
+        let brushColor = '#FF0000';
+        let brushSize = 15;
+        let painting = false;
+        let erasing = false;
+
+        const canvas = document.querySelector('#canvas');
+        const ctx = canvas.getContext('2d');
+        const colorPicker = document.querySelector('#colorpicker');
+        const rangePicker = document.querySelector('#rangepicker');
+        const eraser = document.querySelector('#eraser');
+        const clear = document.querySelector('#clear');
+
+        // Create mouse object. It also follows a finger or a pen.
+        const mouse =
+        {
+            x: undefined,
+            y: undefined,
+        };
+
+        // Keeps the whole drawing, even the part that doesn't fit after a phone is turned
+        let paper = document.createElement('canvas');
+        paper.width = 0;
+
+        // Set the canvas size without losing the drawing
+        function setCanvas()
+        {
+            const bigger = document.createElement('canvas');
+            bigger.width = Math.max(paper.width, canvas.width);
+            bigger.height = Math.max(paper.height, canvas.height);
+            const big = bigger.getContext('2d');
+            if (paper.width > 0)
+            {
+                big.drawImage(paper, 0, 0);
+            }
+            big.clearRect(0, 0, canvas.width, canvas.height);
+            big.drawImage(canvas, 0, 0);
+            paper = bigger;
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+            ctx.drawImage(paper, 0, 0);
+        }
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+        canvas.style.backgroundColor = canvasColor;
+
+        function setErasing(on)
+        {
+            erasing = on;
+            eraser.setAttribute('aria-pressed', on);
+        }
+
+        colorPicker.addEventListener('input', function (e)
+        {
+            brushColor = e.target.value;
+            setErasing(false);
+        });
+        rangePicker.addEventListener('input', function (e)
+        {
+            brushSize = e.target.value;
+        });
+        eraser.addEventListener('click', function ()
+        {
+            setErasing(!erasing);
+        });
+        clear.addEventListener('click', function ()
+        {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            paper.width = 0;
+        });
+
+        // Where the mouse or finger is on the canvas
+        function findMouse(e)
+        {
+            const box = canvas.getBoundingClientRect();
+            mouse.x = (e.clientX - box.left - canvas.clientLeft) * canvas.width / canvas.clientWidth;
+            mouse.y = (e.clientY - box.top - canvas.clientTop) * canvas.height / canvas.clientHeight;
+        }
+
+        canvas.addEventListener('pointerdown', function (e)
+        {
+            painting = true;
+            canvas.setPointerCapture(e.pointerId);
+            findMouse(e);
+            ctx.beginPath();
+            ctx.moveTo(mouse.x, mouse.y);
+            draw();
+        });
+        canvas.addEventListener('pointermove', function (e)
+        {
+            findMouse(e);
+            draw();
+        });
+        function stop()
+        {
+            painting = false;
+            ctx.beginPath();
+        }
+        canvas.addEventListener('pointerup', stop);
+        canvas.addEventListener('pointercancel', stop);
+
+        // Create named function to draw
+        function draw()
+        {
+            if (painting == true)
+            {
+                ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+                ctx.strokeStyle = brushColor;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = brushSize;
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+                ctx.globalCompositeOperation = 'source-over';
+            }
+        }
+
+        window.addEventListener('resize', setCanvas);
+    </script>
+</body>
+</html>

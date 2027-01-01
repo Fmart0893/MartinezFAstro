@@ -4,18 +4,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 	<!-- Begin Pagefooter -->
 	<footer id="pagefooter">
 		<div class="container">
-				<div id="quote">
-					<h3>Quote</h3>
-				<blockquote>Why pamper life's complexity when the leather runs smooth on the passanger seat</blockquote>  - The Smiths
-			</div>
-				<!-- end quote -->
-
 			<div id="pagefooterlinks">
 				<h3>Links</h3>
 					<ul>
 						<li><a href={base}>Home</a></li>
-						<li><a href="#pagecontent">About</a></li>
-						<li><a href="#semesters">Projects</a></li>
+						<li><a href={`${base}#pagecontent`}>About</a></li>
+						<li><a href={`${base}#projects`}>Projects</a></li>
+						<li><a href="https://github.com/Fmart0893">GitHub</a></li>
 					</ul>
 			</div>
 		</div>
@@ -37,46 +32,59 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         border-radius: 10px;
         display: flex;
         justify-content: space-evenly;
-        align-items: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 3rem;
+        padding: 3rem;
+        color: #111;
     }
     #pagefooter a
     {
-        color: #fff;
+        color: #111;
     }
     #pagefooter a:hover
     {
-        color: #b7c1bf;
+        color: #fff;
     }
     #pagefooter h3
     {
-        padding-bottom: 3rem;
+        padding-bottom: 1.5rem;
     }
-    #pagefooter #quote
+    #pagefooterlinks
     {
         text-align: left;
     }
-    #pagefooterlinks
+    #pagefooterlinks ul
     {
-        display: none;
+        padding-left: 2rem;
     }
-    blockquote::before
+    @media only screen and (max-width: 1024px)
     {
-        font-size: 20px;
-        background-color: none;
-        content: "“";
+        #pagefooterlinks a
+        {
+            display: inline-block;
+            padding: .6rem 0;
+        }
     }
-    blockquote::after
+    @media only screen and (min-width: 701px)
     {
-        font-size: 20px;
-        background-color: none;
-        content: "”";
+        #pagefooterlinks
+        {
+            text-align: center;
+        }
+        #pagefooterlinks ul
+        {
+            display: flex;
+            gap: 4rem;
+            padding-left: 0;
+            list-style-type: none;
+        }
     }
-
-    @media only screen and (min-width: 1200px)
+    @media only screen and (max-width: 700px)
     {
-    #pagefooterlinks
-    {
-        display:block;
-    }
+        #pagefooter .container
+        {
+            justify-content: flex-start;
+        }
     }
     </style>

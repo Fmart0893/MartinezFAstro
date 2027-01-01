@@ -6,14 +6,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 	<header id="pageheader">
 
 			<div class="logo">
-				<img src={`${base}images/owl.png`} alt="owl">
+				<img src={`${base}images/owl-small.png`} alt="Owl logo" width="90" height="90">
 			</div>
 
 			<nav>
 				<ul id="menu">
 					<li><a href={base}>Home</a></li>
-					<li><a href="#pagecontent">About</a></li>
-					<li><a href="#semesters">Projects</a></li>
+					<li><a href={`${base}#pagecontent`}>About</a></li>
+					<li><a href={`${base}#projects`}>Projects</a></li>
 					<li><a href={`${base}legacy/`}>Original Portfolio</a></li>
 				</ul>
 			</nav>
@@ -68,9 +68,40 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 			list-style-type: none;
 			background-color: none;
 		}
-		menu li a
+		#menu li a
 		{
+			display: inline-block;
+			padding: .6rem 0;
 			color: #fff;
+		}
+		@media only screen and (max-width: 1280px)
+		{
+			#pageheader
+			{
+				padding: 0 4rem;
+			}
+		}
+		@media only screen and (max-width: 640px)
+		{
+			#pageheader
+			{
+				flex-direction: column;
+				padding: 1rem 1rem .4rem 1rem;
+			}
+			#menu
+			{
+				width: auto;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0 2rem;
+			}
+		}
+		@media (prefers-reduced-motion: reduce)
+		{
+			.logo:hover
+			{
+				animation: none;
+			}
 		}
 		/* End of Header Section Styles */
 	</style>

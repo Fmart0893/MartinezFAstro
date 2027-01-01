@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find out which invoices a customer's payment was for.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Match a payment | Off by Nine</title>
+</head>
+<body>
+    <!-- Begin Header -->
+    <header id="pageheader">
+        <img src="../images/owl-small.png" alt="Owl logo">
+        <a href="../#projects">Back to projects</a>
+    </header>
+    <!-- End Header -->
+
+    <!-- Begin Menu -->
+    <nav>
+        <ul id="menu">
+            <li><a href="index.html">List</a></li>
+            <li><a href="trialbalance.html">Trial balance</a></li>
+            <li><a href="matchpayment.html" aria-current="page">Payment</a></li>
+            <li><a href="practice.html">Practice</a></li>
+        </ul>
+    </nav>
+    <!-- End Menu -->
+
+    <main class="container">
+        <h1>Match a payment</h1>
+        <p>A customer paid, but didn't say which invoices it was for. This finds the ones that add up. Here's an example. Press Clear to try your own numbers.</p>
+
+        <div id="calculator">
+            <!-- Begin Numbers -->
+            <section id="numbers">
+                <label for="invoicebox">Open invoices, one on each line. Up to 20.</label>
+                <textarea id="invoicebox" rows="8">Invoice 1042 318.50
+Invoice 1045 96.00
+Invoice 1047 742.25
+Invoice 1051 150.00
+Invoice 1053 487.90
+Invoice 1058 1,260.00
+Invoice 1060 64.75
+Invoice 1063 205.40</textarea>
+
+                <label for="paymentbox">The payment</label>
+                <input type="text" id="paymentbox" inputmode="decimal" autocomplete="off" value="648.65">
+
+                <div class="buttons">
+                    <button type="button" id="find">Find the invoices</button>
+                    <button type="button" id="clear">Clear</button>
+                </div>
+            </section>
+            <!-- End Numbers -->
+
+            <!-- Begin Results -->
+            <section id="results">
+                <p id="answer" aria-live="polite"></p>
+                <table id="tape" aria-label="Invoices that match"></table>
+            </section>
+            <!-- End Results -->
+        </div>
+
+        <!-- Begin Why -->
+        <section id="why">
+            <h2>How does it work?</h2>
+            <p>It tries every group of invoices there is. Eight invoices make 255 groups, and 20 make over a million.</p>
+            <p>The longer the list, the easier it is for a group to match by luck. Use one customer's invoices at a time, and ask the customer if more than one group matches. Nothing you type leaves this page.</p>
+        </section>
+        <!-- End Why -->
+    </main>
+
+    <script src="functions.js"></script>
+    <script>
+        // Create JavaScript variables
+        let invoices = [];
+        let matches = []; // Groups of invoices that add up to the payment
+
+        const invoiceBox = window.document.querySelector('#invoicebox');
+        const paymentBox = window.document.querySelector('#paymentbox');
+        const btnFind = window.document.querySelector('#find');
+        const btnClear = window.document.querySelector('#clear');
+
+        // Add event listeners to the buttons
+        btnFind.addEventListener('click', function()
+        {
+            findInvoices();
+            results.scrollIntoView({block: 'nearest'});
+        });
+        btnClear.addEventListener('click', function()
+        {
+            invoiceBox.value = '';
+            paymentBox.value = '';
+            clearTape();
+            invoiceBox.focus();
+        });
+
+        // Call the function to match the example
+        findInvoices();
+
+        // Create function to find the invoices
+        function findInvoices()
+        {
+            clearTape();
+            matches = [];
+            let payment = toCents(paymentBox.value);
+
+            // Leave out invoices that are already paid
+            invoices = readLines(invoiceBox).filter(function(invoice)
+            {
+                return invoice.amount != 0;
+            });
+
+            if (invoices.length == 0 || payment == 0 || isNaN(payment))
+            {
+                answer.textContent = 'Type your invoices and the payment first.';
+                return;
+            }
+            if (invoices.length > 20)
+            {
+                answer.textContent = 'That\'s too many to try. Use 20 invoices or fewer.';
+                return;
+            }
+
+            // Start with the first invoice, the whole payment and an empty group
+            tryInvoice(0, payment, []);
+
+            // Put the smallest groups first and print up to three
+            matches.sort(function(a, b)
+            {
+                return a.length - b.length;
+            });
+            matches.slice(0, 3).forEach(function(group)
+            {
+                printGroup(group, payment);
+            });
+
+            // Write the answer
+            if (matches.length == 0)
+            {
+                answer.textContent = 'No group adds up to ' + toMoney(payment) + '. Check for a discount, a fee or a partial payment.';
+            }
+            else if (matches.length == 1)
+            {
+                answer.textContent = 'Found it. These add up to ' + toMoney(payment) + '.';
+                printLine('Still owed', addLines(invoices) - payment);
+            }
+            else
+            {
+                answer.textContent = matches.length + ' groups add up to ' + toMoney(payment) + '. Ask the customer which one is right.';
+            }
+
+            if (matches.length > 3)
+            {
+                printWords('And ' + (matches.length - 3) + ' more', 'note');
+            }
+            printSkipped();
+        }
+
+        // Create function to try an invoice both ways, in the group and out of it
+        function tryInvoice(place, left, group)
+        {
+            // The whole payment is used up, so this group matches
+            if (left == 0)
+            {
+                matches.push(group);
+                return;
+            }
+
+            // There are no more invoices to try
+            if (place == invoices.length)
+            {
+                return;
+            }
+
+            let invoice = invoices[place];
+            tryInvoice(place + 1, left - invoice.amount, group.concat(invoice));
+            tryInvoice(place + 1, left, group);
+        }
+
+        // Create function to print a group on the tape
+        function printGroup(group, payment)
+        {
+            group.forEach(function(invoice)
+            {
+                printLine(invoice.number + '. ' + invoice.name, invoice.amount);
+            });
+            printLine('Total', payment).className = 'total';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find the line that keeps your debits and credits from matching.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Trial balance | Off by Nine</title>
+</head>
+<body>
+    <!-- Begin Header -->
+    <header id="pageheader">
+        <img src="../images/owl-small.png" alt="Owl logo">
+        <a href="../#projects">Back to projects</a>
+    </header>
+    <!-- End Header -->
+
+    <!-- Begin Menu -->
+    <nav>
+        <ul id="menu">
+            <li><a href="index.html">List</a></li>
+            <li><a href="trialbalance.html" aria-current="page">Trial balance</a></li>
+            <li><a href="matchpayment.html">Payment</a></li>
+            <li><a href="practice.html">Practice</a></li>
+        </ul>
+    </nav>
+    <!-- End Menu -->
+
+    <main class="container">
+        <h1>Trial balance</h1>
+        <p>Debits and credits should match. When they don't, this finds the line that's probably wrong. Here's an example. Press Clear to try your own numbers.</p>
+
+        <div id="calculator">
+            <!-- Begin Numbers -->
+            <section id="numbers">
+                <label for="debitbox">Debits, one on each line. Leave out the total.</label>
+                <textarea id="debitbox" rows="6">Cash 6,270.00
+Receivables 2,480.00
+Equipment 4,000.00
+Payables 1,150.00
+Rent 1,200.00
+Supplies 350.00</textarea>
+
+                <label for="creditbox">Credits, one on each line. Leave out the total.</label>
+                <textarea id="creditbox" rows="4">Loan 3,000.00
+Capital 5,000.00
+Sales 5,150.00</textarea>
+
+                <div class="buttons">
+                    <button type="button" id="check">Find the mistake</button>
+                    <button type="button" id="clear">Clear</button>
+                </div>
+            </section>
+            <!-- End Numbers -->
+
+            <!-- Begin Results -->
+            <section id="results">
+                <p id="answer" aria-live="polite"></p>
+                <table id="tape" aria-label="Your debits and credits"></table>
+            </section>
+            <!-- End Results -->
+        </div>
+
+        <!-- Begin Why -->
+        <section id="why">
+            <h2>Why two?</h2>
+            <p>A number on the wrong side counts twice. One side is too high and the other is too low, so the difference is double the number. Divide it by two and look for that number. In the example, $2,300.00 divided by two is $1,150.00, and that's the payables.</p>
+            <p>This page also checks for swapped digits, a decimal point in the wrong spot and a line added twice.</p>
+            <p>These are only clues, so check the ledger before you change a number. Nothing you type leaves this page.</p>
+        </section>
+        <!-- End Why -->
+    </main>
+
+    <script src="functions.js"></script>
+    <script>
+        // Create JavaScript variables
+        const debitBox = window.document.querySelector('#debitbox');
+        const creditBox = window.document.querySelector('#creditbox');
+        const btnCheck = window.document.querySelector('#check');
+        const btnClear = window.document.querySelector('#clear');
+
+        // Add event listeners to the buttons
+        btnCheck.addEventListener('click', function()
+        {
+            checkBalance();
+            results.scrollIntoView({block: 'nearest'});
+        });
+        btnClear.addEventListener('click', function()
+        {
+            debitBox.value = '';
+            creditBox.value = '';
+            clearTape();
+            debitBox.focus();
+        });
+
+        // Call the function to check the example
+        checkBalance();
+
+        // Create function to check the trial balance
+        function checkBalance()
+        {
+            clearTape();
+            let debits = readLines(debitBox);
+            let credits = readLines(creditBox);
+
+            if (debits.length == 0 || credits.length == 0)
+            {
+                answer.textContent = 'Type your debits and credits first.';
+                return;
+            }
+
+            let totalDebits = addLines(debits);
+            let totalCredits = addLines(credits);
+            let offBy = totalDebits - totalCredits;
+
+            // Check both sides. If the debits are too high, the credits are too low
+            printWords('Debits', 'title');
+            let wrongDebits = checkLines(debits, offBy, 'debit line ');
+            printWords('Credits', 'title');
+            let wrongCredits = checkLines(credits, -offBy, 'credit line ');
+
+            // Print the totals
+            printLine('Total debits', totalDebits).className = 'total';
+            printLine('Total credits', totalCredits);
+            printLine('Off by', Math.abs(offBy));
+            printSkipped();
+            writeAnswer(offBy, wrongDebits.concat(wrongCredits));
+        }
+    </script>
+</body>
+</html>

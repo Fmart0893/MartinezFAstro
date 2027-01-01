@@ -1,0 +1,491 @@
+---
+import book from "../data/coalinga.json";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+	<!-- Begin Spreadsheet -->
+	<section id="spreadsheet">
+		<div class="container">
+			<div class="project">
+				<a class="back" href={`${base}#projects`}>Back to projects</a>
+				<h1>Where does Coalinga’s money go?</h1>
+				<p>An Excel spreadsheet that follows every dollar in the city’s General Fund, the main fund for everyday services. I went to high school and college in Coalinga, and the numbers come from the city’s audited 2025 report.</p>
+				<p>The short answer is public safety. It took 73 cents of every dollar the fund spent.</p>
+
+				<div id="book">
+					<!-- Begin Formula Bar -->
+					<div class="fx" aria-live="polite">
+						<span id="cell">B8</span>
+						<code id="formula">{book[0].rows[7][1].formula}</code>
+					</div>
+					<!-- End Formula Bar -->
+
+					<!-- Begin Sheets -->
+					{book.map((sheet, number) => (
+						<div class="sheet" id={"sheet" + number} role="tabpanel" aria-label={sheet.name} tabindex="0" hidden={number > 0}>
+							<table>
+								<thead>
+									<tr>
+										<td class="num"></td>
+										{sheet.columns.map((letter) => <th scope="col">{letter}</th>)}
+									</tr>
+								</thead>
+								<tbody>
+									{sheet.rows.map((row, index) => (
+										<tr>
+											<th scope="row" class="num">{index + 1}</th>
+											{row.map((cell) => (
+												<td class={cell.style} colspan={cell.span} data-cell={cell.name} data-formula={cell.formula}>{cell.link ? <a href={cell.link}>{cell.text}</a> : <div>{cell.text}</div>}</td>
+											))}
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					))}
+					<!-- End Sheets -->
+
+					<!-- Begin Tabs -->
+					<div class="tabs" role="tablist" aria-label="Spreadsheet tabs">
+						{book.map((sheet, number) => (
+							<button type="button" role="tab" aria-controls={"sheet" + number} aria-selected={number == 0 ? "true" : "false"} tabindex={number == 0 ? 0 : -1}>{sheet.name}</button>
+						))}
+					</div>
+					<!-- End Tabs -->
+				</div>
+				<p class="hint">Select a number to see its formula. The Excel file also has a chart.</p>
+
+				<p class="links">
+					<a class="button" href={`${base}files/Coalinga_General_Fund_Analysis.xlsx`} download>Download the Excel file</a>
+					<a href="https://coalinga.com/Archive.aspx?ADID=1089">Read the audited report</a>
+				</p>
+				<p class="hint">This is an independent student project. It isn’t connected to the City of Coalinga.</p>
+			</div>
+		</div>
+		<!-- End Container -->
+	</section>
+	<!-- End Spreadsheet -->
+	<style>
+		#spreadsheet
+		{
+			padding: 3rem 0 4rem 0;
+			color: white;
+			background-color: #535353;
+			border: 4px solid rgb(48, 48, 48);
+		}
+		.project
+		{
+			background-color: #273e3d;
+			border-radius: 10px;
+			padding: 2rem 3rem 3rem 3rem;
+		}
+		.project h1
+		{
+			margin-top: .6rem;
+			text-align: left;
+			font-size: 2.8rem;
+		}
+		.back
+		{
+			display: inline-block;
+			padding: .8rem 0;
+			text-decoration: underline;
+		}
+		.back:hover
+		{
+			color: #f0ad4a;
+		}
+
+		/* Spreadsheet */
+		#book
+		{
+			--a: 34rem;
+			--n: 11.5rem;
+			margin-top: 2.4rem;
+			border-radius: 6px;
+			overflow: hidden;
+			background-color: #fff;
+			color: #1d2b29;
+			font-size: 1.4rem;
+			line-height: 1.35;
+		}
+		.fx
+		{
+			display: flex;
+			align-items: center;
+			min-height: 4.4rem;
+			background-color: #2d6858;
+			color: #fff;
+		}
+		#cell
+		{
+			flex: none;
+			width: 6rem;
+			text-align: center;
+			font-weight: bold;
+		}
+		#formula
+		{
+			flex: 1;
+			min-width: 0;
+			padding: .6rem 1rem;
+			border-left: 1px solid rgb(255, 255, 255, .35);
+			font-size: 1.3rem;
+			overflow-wrap: anywhere;
+		}
+		.sheet
+		{
+			max-height: 46rem;
+			overflow: auto;
+			container-type: inline-size;
+		}
+		.sheet:focus-visible
+		{
+			outline: 3px solid #f0ad4a;
+			outline-offset: -3px;
+		}
+		.sheet table
+		{
+			table-layout: fixed;
+			border-collapse: separate;
+			border-spacing: 0;
+			width: max-content;
+			min-width: 100%;
+		}
+		.sheet td, .sheet th
+		{
+			width: var(--n);
+			height: 2.7rem;
+			padding: .3rem .7rem;
+			border-right: 1px solid #dde4e1;
+			border-bottom: 1px solid #dde4e1;
+			background-color: #fff;
+			font-weight: normal;
+			text-align: left;
+			vertical-align: middle;
+		}
+		.sheet thead th, .sheet .num
+		{
+			background-color: #edf1ef;
+			color: #55635f;
+			text-align: center;
+			font-size: 1.2rem;
+		}
+		.sheet thead > tr > *
+		{
+			position: sticky;
+			top: 0;
+			z-index: 2;
+		}
+		.sheet .num
+		{
+			position: sticky;
+			left: 0;
+			z-index: 1;
+			width: 3.2rem;
+			padding: 0;
+		}
+		.sheet thead .num
+		{
+			z-index: 3;
+		}
+		.sheet thead th:nth-child(2), .sheet tbody td:nth-child(2):not([colspan])
+		{
+			width: var(--a);
+		}
+		.sheet tbody td:nth-child(2):not([colspan])
+		{
+			position: sticky;
+			left: 3.2rem;
+		}
+		.sheet td.n
+		{
+			text-align: right;
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+		}
+		.sheet td.head
+		{
+			background-color: #273e3d;
+			color: #fff;
+			font-weight: bold;
+		}
+		.sheet td.sec
+		{
+			background-color: #e9f1ee;
+			color: #273e3d;
+			font-weight: bold;
+		}
+		.sheet td.b, .sheet td.ttl
+		{
+			font-weight: bold;
+		}
+		.sheet td.ttl
+		{
+			font-size: 1.8rem;
+		}
+		.sheet td.i
+		{
+			color: #55635f;
+			font-style: italic;
+		}
+		.sheet td.tot
+		{
+			border-top: 1px solid #7f9490;
+		}
+		.sheet td.in
+		{
+			color: #0000ff;
+		}
+		.sheet td.ref
+		{
+			color: #00710f;
+		}
+		.sheet td.ind
+		{
+			padding-left: 2.4rem;
+		}
+		.sheet td a
+		{
+			color: #0563c1;
+			text-decoration: underline;
+		}
+		/* Notes stay readable while the numbers scroll sideways */
+		.sheet td[colspan] > div
+		{
+			position: sticky;
+			left: 3.9rem;
+			width: min(100%, 100cqw - 4.8rem);
+		}
+		.sheet td[data-formula]
+		{
+			cursor: pointer;
+		}
+		.sheet td.on
+		{
+			outline: 2px solid #2d6858;
+			outline-offset: -2px;
+		}
+		.tabs
+		{
+			display: flex;
+			overflow-x: auto;
+			background-color: #edf1ef;
+			border-top: 1px solid #c5d0cd;
+		}
+		.tabs button
+		{
+			flex: none;
+			min-height: 4.4rem;
+			padding: 0 1.6rem;
+			border: 0;
+			border-right: 1px solid #c5d0cd;
+			background: none;
+			color: #33423f;
+			font: inherit;
+			cursor: pointer;
+		}
+		.tabs button[aria-selected="true"]
+		{
+			background-color: #fff;
+			color: #1d5c4a;
+			font-weight: bold;
+			box-shadow: inset 0 -3px #2d6858;
+		}
+		.tabs button:focus-visible
+		{
+			outline: 3px solid #f0ad4a;
+			outline-offset: -3px;
+		}
+		.hint
+		{
+			font-size: 1.4rem;
+			color: #d4dedb;
+		}
+		.links
+		{
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 1rem 2.4rem;
+		}
+		.links a
+		{
+			display: inline-block;
+			padding: 1rem 0;
+			text-decoration: underline;
+		}
+		.links .button
+		{
+			padding: 1rem 2rem;
+			border-radius: 1rem;
+			background-color: #f0ad4a;
+			color: #1f150d;
+			font-weight: bold;
+			text-decoration: none;
+		}
+		.links a:hover
+		{
+			color: #f0ad4a;
+		}
+		.links .button:hover
+		{
+			background-color: #ffc56e;
+			color: #1f150d;
+		}
+
+		@media only screen and (max-width: 767px)
+		{
+			.project
+			{
+				padding: 1.2rem 1.6rem 2.4rem 1.6rem;
+			}
+			#book
+			{
+				--a: 14rem;
+				--n: 7.7rem;
+				font-size: 1.25rem;
+			}
+			.sheet
+			{
+				max-height: 42rem;
+			}
+			.sheet td, .sheet th
+			{
+				padding: .3rem .5rem;
+			}
+			.sheet td.ind
+			{
+				padding-left: 1.6rem;
+			}
+			.sheet td.ttl
+			{
+				font-size: 1.6rem;
+			}
+		}
+	</style>
+
+	<script is:inline>
+		// Create variables
+		const cellName = window.document.querySelector('#cell');
+		const formula = window.document.querySelector('#formula');
+		const tabs = window.document.querySelectorAll('.tabs button');
+		const sheets = window.document.querySelectorAll('.sheet');
+		let sheetNumber = 0; // The sheet on the screen. The first one is zero
+		let chosen = []; // The chosen cell on each sheet
+
+		// Add event listeners to the tabs
+		tabs.forEach(function(tab, index)
+		{
+			tab.addEventListener('click', function()
+			{
+				showSheet(index);
+			});
+			// The left and right keys change tabs
+			tab.addEventListener('keydown', function(e)
+			{
+				if (e.key == 'ArrowLeft' && index > 0)
+				{
+					showSheet(index - 1);
+					tabs[index - 1].focus();
+				}
+				if (e.key == 'ArrowRight' && index < tabs.length - 1)
+				{
+					showSheet(index + 1);
+					tabs[index + 1].focus();
+				}
+			});
+		});
+
+		// Add event listeners to the sheets
+		sheets.forEach(function(sheet)
+		{
+			// Start on the first formula
+			chosen.push(sheet.querySelector('[data-formula^="="]'));
+
+			sheet.addEventListener('click', function(e)
+			{
+				let cell = e.target.closest('[data-formula]');
+
+				if (cell != null)
+				{
+					chooseCell(cell);
+				}
+			});
+			// The arrow keys move between numbers, like a spreadsheet
+			sheet.addEventListener('keydown', function(e)
+			{
+				if (e.key.startsWith('Arrow'))
+				{
+					e.preventDefault(); // Stop the sheet from scrolling
+				}
+				if (e.key == 'ArrowLeft')
+				{
+					moveCell(-1, 0);
+				}
+				if (e.key == 'ArrowRight')
+				{
+					moveCell(1, 0);
+				}
+				if (e.key == 'ArrowUp')
+				{
+					moveCell(0, -1);
+				}
+				if (e.key == 'ArrowDown')
+				{
+					moveCell(0, 1);
+				}
+			});
+		});
+
+		// Call the function to start on B8
+		chooseCell(window.document.querySelector('[data-cell="B8"]'));
+
+		// Create function to choose a cell and show its formula
+		function chooseCell(cell)
+		{
+			chosen[sheetNumber].classList.remove('on');
+			cell.classList.add('on');
+			chosen[sheetNumber] = cell;
+			cellName.textContent = cell.dataset.cell;
+			formula.textContent = cell.dataset.formula;
+		}
+
+		// Create function to show a sheet
+		function showSheet(number)
+		{
+			// Hide the old sheet
+			sheets[sheetNumber].hidden = true;
+			tabs[sheetNumber].setAttribute('aria-selected', 'false');
+			tabs[sheetNumber].tabIndex = -1;
+
+			// Show the new sheet
+			sheetNumber = number;
+			sheets[sheetNumber].hidden = false;
+			tabs[sheetNumber].setAttribute('aria-selected', 'true');
+			tabs[sheetNumber].tabIndex = 0;
+			chooseCell(chosen[sheetNumber]);
+		}
+
+		// Create function to move to the next number
+		function moveCell(across, down)
+		{
+			let name = chosen[sheetNumber].dataset.cell; // Like B8
+			let column = name.charCodeAt(0);
+			let row = Number(name.slice(1));
+
+			// Skip the blank cells on the way
+			for (let i = 0; i < 60; i++)
+			{
+				column = column + across;
+				row = row + down;
+				let cell = sheets[sheetNumber].querySelector('[data-cell="' + String.fromCharCode(column) + row + '"]');
+
+				if (cell != null)
+				{
+					chooseCell(cell);
+					cell.scrollIntoView({block: 'nearest', inline: 'nearest'});
+					return;
+				}
+			}
+		}
+	</script>

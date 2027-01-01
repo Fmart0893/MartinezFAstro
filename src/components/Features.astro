@@ -1,23 +1,58 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
 	<!-- Begin Features -->
 	<section id="features">
 		<div class="container">
 			<!-- Cards -->
 			<!-- Card 1 -->
 			<div class="card">
-				<a href="#pagecontent"><h3>Career</h3></a>
-				<div class="cardcareer"></div>
-                <p>Review my career documents including my resume, cover letter, and job application.</p>
+				<a href="#career"><h3>Career</h3></a>
+				<p>I’m an accounting student at Sacramento State, working toward becoming a CPA.</p>
+				<ul>
+					<li>Looking for an accounting internship or part-time role near Sacramento</li>
+					<li>Associate of Science in Accounting and Finance, June 2026</li>
+					<li>Tracked finances and handled invoices for student government</li>
+					<li>Speak English and Spanish</li>
+				</ul>
+				<a class="more" href="#career">See my background</a>
+			</div>
+			<!-- Accounting -->
+			<div class="card">
+				<a href={`${base}coalinga/`}><h3>Accounting</h3></a>
+				<p>I built an Excel spreadsheet that follows the City of Coalinga’s money, using its audited 2025 report.</p>
+				<ul>
+					<li>Compares the budget with what was really spent</li>
+					<li>Includes a balance sheet and built-in checks</li>
+					<li>Finds that 73 cents of every dollar spent went to public safety</li>
+					<li>Tools I use: Excel and QuickBooks</li>
+				</ul>
+				<a class="more" href={`${base}coalinga/`}>Open the spreadsheet</a>
 			</div>
 			<!-- Card 2 -->
 			<div class="card">
-				<a href="#semesters"><h3>Design</h3></a>
-				<p>Review my website designs and image creations.</p>
+				<a href="#design"><h3>Design</h3></a>
+				<p>I love drawing, and color theory is one part of design I enjoy.</p>
+				<ul>
+					<li>Designed this website</li>
+					<li>Draw on paper and on screen</li>
+					<li>Make digital art in Photoshop</li>
+				</ul>
+				<a class="more" href="#design">Read more</a>
 			</div>
 			<!-- Card 3 -->
 			<div class="card">
-				<a href="#semesters"><h3>Programing</h3></a>
-				<p>Review my JavaScript application.</p>
+				<a href={`${base}drawing-app/`}><h3>Programming</h3></a>
+				<p>I built a drawing app in JavaScript that runs in your browser.</p>
+				<ul>
+					<li>Pick a color and brush size, erase, or start over</li>
+					<li>Made with the HTML canvas element</li>
+					<li>Built Off by Nine, a set of small tools that help with accounting</li>
+					<li>Also worked with Python, C++, HTML and CSS</li>
+				</ul>
+				<a class="more" href={`${base}drawing-app/`}>Open the drawing app</a>
 			</div>
+		</div>
 		<!-- End Container -->
 	</section>
 	<!-- End Features -->
@@ -43,21 +78,32 @@
     }
     .card
     {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
         background-color: #fff;
         padding: 2rem;
         box-shadow: 0rem 0rem 1rem silver;
         margin-bottom: 2rem;
         border-radius: 2.5rem;
     }
-    .cardcareer
+    .card ul
     {
-        background-color: #fff;
-        padding: 2rem;
-        margin-bottom: 2rem;
-        border-radius: 2.5rem;
-        background-image: none;
-        background-size: contain;
-        background-repeat: no-repeat;
+        margin: .4rem 0 1rem 0;
+        padding-left: 2rem;
+    }
+    .card li
+    {
+        margin-bottom: .6rem;
+        line-height: 1.45;
+    }
+    .card .more
+    {
+        margin-top: auto;
+        padding: .8rem 0;
+        color: #2d6858;
+        font-weight: bold;
+        text-decoration: underline;
     }
     /* End features section styles */
 	  /* Media Queries */
@@ -79,15 +125,23 @@
     {
         .card
         {
-            flex-basis: 30%;
+            flex-basis: 47%;
         }
         #features .container
         {
             flex-direction: row;
+            flex-wrap: wrap;
         }
         h1, h2
         {
             text-align: left;
+        }
+    }
+    @media only screen and (min-width: 1100px)
+    {
+        .card
+        {
+            flex-basis: 23.5%;
         }
     }
 	</style>
