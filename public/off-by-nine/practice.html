@@ -131,7 +131,7 @@
 
             lines.forEach(function(line, index)
             {
-                if (findMistake(line.amount, line.amount - offBy) != '')
+                if (offBy != 0 && isSwapped(line.amount, line.amount - offBy) == true)
                 {
                     suspects.push(index);
                 }

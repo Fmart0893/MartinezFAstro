@@ -6,6 +6,9 @@
     html 
     {
     font-size: 62.5%;
+    /* Stops iPhones from making the text bigger when they turn sideways */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     /* Allows you to use rems instead of pixels for sizing */
     /*
     .5rem = 5px
@@ -49,7 +52,8 @@
     {
         font-family: Arial, Helvetica, sans-serif;
         line-height: 1.7;
-        background-color: #f8fafc;
+        /* Same color as the footer, so a short page never shows white below it */
+        background-color: #283e3d;
         color: #333;
     }
     /* Link Styles */
@@ -106,5 +110,49 @@
         min-height: 10rem;
         max-width: 120rem;
         margin: auto;
-        padding: 0rem 3rem 0rem 3rem;
+        padding: 0rem 1.5rem 0rem 1.5rem;
+    }
+    /*
+    Screen sizes
+    Small phones come first and need no media query
+    360px   phones
+    480px   big phones
+    600px   small tablets
+    768px   tablets
+    1024px  laptops
+    1200px  desktops
+    1600px  big monitors
+    1920px  bigger monitors
+    2560px  biggest monitors
+    Sideways phones have their own media query
+    */
+    /* Media Queries */
+    @media only screen and (min-width: 768px)
+    {
+        .container
+        {
+            padding: 0rem 3rem 0rem 3rem;
+        }
+    }
+    /* Everything uses rems, so bigger text makes the whole page bigger */
+    @media only screen and (min-width: 1600px)
+    {
+        html
+        {
+            font-size: 70%;
+        }
+    }
+    @media only screen and (min-width: 1920px)
+    {
+        html
+        {
+            font-size: 75%;
+        }
+    }
+    @media only screen and (min-width: 2560px)
+    {
+        html
+        {
+            font-size: 90%;
+        }
     }

@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     {
         border: 6px solid #1f150d;
         background-image: var(--showcase-background);
-        background-position: center bottom;
+        background-position: 20% bottom;/* Keeps the deer in view on phones */
         padding: 3rem;
         background-repeat: no-repeat;
         background-size: cover;
@@ -44,12 +44,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         border: 2px solid none;
         color: #fff;
         text-align: center;
-        margin: 5rem auto;
+        margin: 3rem auto;
         max-width: 60rem;
     }
     #showcase h1
     {
-        font-size: 5rem;/* 50px */
+        font-size: 4rem;/* 40px */
         margin-bottom: 2rem;/* 20px */
         text-shadow:0 0 1rem black;
     }
@@ -73,33 +73,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0 3rem;
+        gap: 0 2rem;
         width: fit-content;
+        max-width: 30rem;
         margin: 1.2rem auto 0 auto;
         padding: .4rem 2.4rem;
         border-radius: 1rem;
         background-color: #85ccaa;
         color: #082712;
-        font-size: 2rem;
+        font-size: 1.8rem;
         font-weight: bold;
         list-style-type: none;
-    }
-    @media only screen and (max-width: 520px)
-    {
-        #tools
-        {
-            gap: 0 2rem;
-            max-width: 30rem;
-            font-size: 1.8rem;
-        }
-    }
-    /* Keep the deer in view on phones */
-    @media only screen and (max-width: 600px)
-    {
-        #showcase
-        {
-            background-position: 20% bottom;
-        }
     }
     /* Pause and play the winter scene */
     #scene
@@ -163,16 +147,81 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         max-width: 100%;
     }
     /* End of showcase section styles */
+    /* Media Queries */
+    @media only screen and (min-width: 480px)
+    {
+        #showcasetext
+        {
+            margin: 5rem auto;
+        }
+        #showcase h1
+        {
+            font-size: 5rem;/* 50px */
+        }
+    }
+    @media only screen and (min-width: 600px)
+    {
+        #tools
+        {
+            gap: 0 3rem;
+            max-width: none;
+            font-size: 2rem;
+        }
+    }
+    @media only screen and (min-width: 768px)
+    {
+        #showcase
+        {
+            background-position: center bottom;
+        }
+    }
     @media only screen and (min-width: 1024px)
     {
-            #logosbig
+        #logosbig
         {
             display: block;
             margin: auto;
+            width: 90.5rem;
+            height: auto;
         }
         #logossmall
         {
             display: none;
+        }
+    }
+    /* Big monitors need a taller picture, or the mountains get cut off */
+    @media only screen and (min-width: 1600px)
+    {
+        #showcase
+        {
+            min-height: 42vw;
+        }
+    }
+    /* Sideways phones are short, so the title and the deer fit on one screen */
+    @media only screen and (max-height: 500px) and (orientation: landscape)
+    {
+        #showcase
+        {
+            padding: 1rem 2rem 8rem 2rem;
+        }
+        #showcasetext
+        {
+            margin: .5rem auto 1rem auto;
+        }
+        #showcase h1
+        {
+            font-size: 3.6rem;
+            margin-bottom: .4rem;
+        }
+        #logossmall
+        {
+            width: 20rem;
+        }
+        #tools
+        {
+            max-width: none;
+            margin-top: .4rem;
+            font-size: 1.8rem;
         }
     }
 

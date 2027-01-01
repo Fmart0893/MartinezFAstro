@@ -4,6 +4,9 @@
 html
 {
     font-size: 62.5%;
+    /* Stops iPhones from making the text bigger when they turn sideways */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 /* Browser reset */
 *, *::before, *::after
@@ -80,7 +83,7 @@ p
 {
     align-self: center;
     color: white;
-    padding: 1.2rem 1rem;
+    padding: 1.2rem .6rem;
     text-decoration: none;
 }
 #menu a:hover
@@ -226,8 +229,16 @@ p
     padding-left: 2.5rem;
 }
 
-/* Computers */
-@media only screen and (min-width: 768px)
+/* Media Queries */
+@media only screen and (min-width: 360px)
+{
+    #menu a
+    {
+        padding: 1.2rem 1rem;
+    }
+}
+/* The boxes and the tape go side by side */
+@media only screen and (min-width: 640px)
 {
     #menu a
     {
@@ -236,10 +247,47 @@ p
     #calculator
     {
         display: flex;
-        gap: 5rem;
+        gap: 2.5rem;
     }
     #calculator section
     {
         flex: 1;
+    }
+}
+@media only screen and (min-width: 1024px)
+{
+    #calculator
+    {
+        gap: 5rem;
+    }
+}
+/* Everything uses rems, so bigger text makes the whole page bigger */
+@media only screen and (min-width: 1600px)
+{
+    html
+    {
+        font-size: 70%;
+    }
+}
+@media only screen and (min-width: 1920px)
+{
+    html
+    {
+        font-size: 75%;
+    }
+}
+@media only screen and (min-width: 2560px)
+{
+    html
+    {
+        font-size: 90%;
+    }
+}
+/* Sideways phones are short, so the header is too */
+@media only screen and (max-height: 500px) and (orientation: landscape)
+{
+    #pageheader img
+    {
+        height: 4.8rem;
     }
 }

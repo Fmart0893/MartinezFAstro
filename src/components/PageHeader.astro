@@ -26,9 +26,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 		{
 			background-color: #082712;
 			display: flex;
+			flex-direction: column;
 			justify-content: space-between;
 			align-items: center;
-			padding: 0rem 30rem 0rem 45%;
+			padding: 1rem 1rem .4rem 1rem;
 			/* min-width: 100%; */
 		}
 		#pageheader .container
@@ -42,7 +43,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 	
 		.logo img
 		{
-			height: 9rem;
+			width: auto;
+			height: 7rem;
 			border: 3px solid #1f150d;
 			border-radius: 50%;
 		}
@@ -63,8 +65,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 		#menu
 		{
 			display: flex;
-			justify-content: space-between;
-			width: 30rem;/* 200px*/
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0 2rem;
 			list-style-type: none;
 			background-color: none;
 		}
@@ -74,26 +77,47 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 			padding: .6rem 0;
 			color: #fff;
 		}
-		@media only screen and (max-width: 1280px)
+		/* Media Queries */
+		@media only screen and (min-width: 600px)
 		{
 			#pageheader
 			{
-				padding: 0 4rem;
+				flex-direction: row;
+				padding: 0 3rem;
 			}
-		}
-		@media only screen and (max-width: 640px)
-		{
-			#pageheader
+			.logo img
 			{
-				flex-direction: column;
-				padding: 1rem 1rem .4rem 1rem;
+				height: 9rem;
 			}
 			#menu
 			{
-				width: auto;
-				flex-wrap: wrap;
-				justify-content: center;
-				gap: 0 2rem;
+				flex-wrap: nowrap;
+				justify-content: space-between;
+				gap: 0;
+				width: 30rem;/* 200px*/
+			}
+		}
+		@media only screen and (min-width: 1280px)
+		{
+			#pageheader
+			{
+				padding: 0rem 30rem 0rem 45%;
+			}
+		}
+		/* Sideways phones are short, so the header is too */
+		@media only screen and (max-height: 500px) and (orientation: landscape)
+		{
+			#pageheader
+			{
+				flex-direction: row;
+			}
+			.logo img
+			{
+				height: 5rem;
+			}
+			#menu
+			{
+				flex-wrap: nowrap;
 			}
 		}
 		@media (prefers-reduced-motion: reduce)

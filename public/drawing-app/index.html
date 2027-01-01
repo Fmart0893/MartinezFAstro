@@ -16,6 +16,9 @@
             height: 100%;
             overflow: hidden;
             font-family: Arial, Helvetica, sans-serif;
+            /* Stops iPhones from making the text bigger when they turn sideways */
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
         #canvas
         {
@@ -37,24 +40,24 @@
             height: 60px;
             position: fixed;
             width: 100%;
-            padding: 0 .8rem;
+            padding: 0 .4rem;
             bottom: 0;
             display: flex;
             align-items: center;
-            gap: .8rem;
+            gap: .4rem;
         }
         #colorpicker
         {
             flex: none;
-            width: 48px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
         }
         #rangepicker
         {
             flex: 1;
-            min-width: 60px;
+            min-width: 40px;
             max-width: 260px;
-            height: 40px;
+            height: 44px;
         }
         #menu button
         {
@@ -71,6 +74,44 @@
         {
             background-color: black;
             color: white;
+        }
+        /* Media Queries */
+        @media only screen and (min-width: 360px)
+        {
+            #menu
+            {
+                padding: 0 .8rem;
+                gap: .8rem;
+            }
+        }
+        /* Big monitors get a bigger menu */
+        @media only screen and (min-width: 1920px)
+        {
+            #canvas
+            {
+                height: calc(100% - 80px);
+            }
+            #menu
+            {
+                height: 80px;
+                padding: 0 1.6rem;
+                gap: 1.6rem;
+                font-size: 1.3rem;
+            }
+            #colorpicker
+            {
+                width: 64px;
+                height: 56px;
+            }
+            #rangepicker
+            {
+                max-width: 400px;
+            }
+            #menu button
+            {
+                height: 56px;
+                padding: 0 1.6rem;
+            }
         }
     </style>
 </head>

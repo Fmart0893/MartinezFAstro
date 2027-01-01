@@ -24,14 +24,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         color: #fff;
         text-align: center;
         padding: 2rem;
-        padding-top: 6rem;
+        padding-top: 4rem;
     }
     #pagefooter .container
     {
         background-color: rgb(141, 141, 141);
         border-radius: 10px;
         display: flex;
-        justify-content: space-evenly;
+        justify-content: flex-start;
         align-items: flex-start;
         flex-wrap: wrap;
         gap: 3rem;
@@ -58,16 +58,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     {
         padding-left: 2rem;
     }
-    @media only screen and (max-width: 1024px)
+    #pagefooterlinks a
     {
-        #pagefooterlinks a
-        {
-            display: inline-block;
-            padding: .6rem 0;
-        }
+        display: inline-block;
+        padding: .6rem 0;
     }
-    @media only screen and (min-width: 701px)
+    /* Media Queries */
+    @media only screen and (min-width: 600px)
     {
+        #pagefooter .container
+        {
+            justify-content: space-evenly;
+        }
         #pagefooterlinks
         {
             text-align: center;
@@ -78,13 +80,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             gap: 4rem;
             padding-left: 0;
             list-style-type: none;
-        }
-    }
-    @media only screen and (max-width: 700px)
-    {
-        #pagefooter .container
-        {
-            justify-content: flex-start;
         }
     }
     </style>

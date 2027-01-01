@@ -121,11 +121,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 
 
-    @media only screen and (min-width: 768px)
+    /* Two cards in a row */
+    @media only screen and (min-width: 600px)
     {
         .card
         {
-            flex-basis: 47%;
+            flex-basis: 48%;
         }
         #features .container
         {
@@ -137,7 +138,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             text-align: left;
         }
     }
-    @media only screen and (min-width: 1100px)
+    /* Four cards in a row */
+    @media only screen and (min-width: 1200px)
     {
         .card
         {
